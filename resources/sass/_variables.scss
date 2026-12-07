@@ -1,0 +1,51 @@
+// =====================================================================
+// Variabel Desain Sistem Stok Santai Kawan Kopi
+// Warna utama oranye kopi dibuat sedikit lebih gelap dari logo agar
+// teks putih di atas tombol tetap mudah dibaca (kontras cukup).
+// =====================================================================
+
+// Warna
+$primary: #c2510f;
+$secondary: #64748b;
+$success: #15803d;
+$warning: #d97706;
+$danger: #dc2626;
+$info: #0369a1;
+$dark: #0f1b33;
+
+$min-contrast-ratio: 3;
+
+// Latar & teks
+$body-bg: #f5f6f8;
+$body-color: #1e293b;
+$border-color: #e2e8f0;
+
+// Tipografi
+$font-family-sans-serif: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+$font-size-base: 0.9375rem;
+$line-height-base: 1.55;
+$headings-font-weight: 700;
+$headings-color: #0f172a;
+$h4-font-size: 1.35rem;
+$h5-font-size: 1.1rem;
+$small-font-size: 0.8125em;
+
+// Bentuk
+$border-radius: 0.5rem;
+$border-radius-sm: 0.375rem;
+$border-radius-lg: 0.75rem;
+$box-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+$box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+// Komponen
+$card-border-color: $border-color;
+$card-cap-bg: transparent;
+$input-padding-y: 0.55rem;
+$input-btn-padding-y: 0.55rem;
+$input-btn-padding-x: 1rem;
+$btn-font-weight: 600;
+$table-cell-padding-y: 0.7rem;
+$table-th-font-weight: 600;
+$badge-font-weight: 600;
+$badge-padding-y: 0.4em;
+$badge-padding-x: 0.7em;

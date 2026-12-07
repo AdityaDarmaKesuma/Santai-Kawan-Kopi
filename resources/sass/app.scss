@@ -1,0 +1,476 @@
+// Variabel (harus sebelum Bootstrap agar menimpa nilai bawaan)
+@import 'variables';
+
+// Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// =====================================================================
+// Mode gelap: sesuaikan latar agar konsisten dengan tema Bootstrap
+// =====================================================================
+// Urutan penting: blok gelap harus setelah blok terang karena spesifisitasnya sama
+:root,
+[data-bs-theme='light'] {
+    --app-surface: #ffffff;
+    --app-muted-surface: #f8fafc;
+}
+
+[data-bs-theme='dark'] {
+    --bs-body-bg: #0b1120;
+    --bs-tertiary-bg: #111a2e;
+    --app-surface: #111a2e;
+    --app-muted-surface: #16213a;
+    --bs-border-color: #24314d;
+}
+
+// =====================================================================
+// Kerangka halaman
+// =====================================================================
+$sidebar-width: 248px;
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.app-sidebar {
+    width: $sidebar-width;
+    flex-shrink: 0;
+    background: $dark;
+    color: #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1045;
+    transition: transform 0.25s ease;
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1.25rem 1.25rem 1rem;
+        color: #fff;
+        text-decoration: none;
+
+        img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            object-fit: contain;
+            padding: 2px;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            line-height: 1.15;
+            font-size: 0.95rem;
+        }
+
+        .brand-sub {
+            font-size: 0.72rem;
+            color: #94a3b8;
+        }
+    }
+
+    .nav-section {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #94a3b8;
+        padding: 1rem 1.25rem 0.4rem;
+    }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0.1rem 0.75rem;
+        padding: 0.6rem 0.75rem;
+        border-radius: $border-radius;
+        color: #cbd5e1;
+        font-weight: 500;
+
+        i {
+            width: 18px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.06);
+            color: #fff;
+        }
+
+        &.active {
+            background: $primary;
+            color: #fff;
+
+            i {
+                color: #fff;
+            }
+        }
+    }
+
+    .sidebar-footer {
+        margin-top: auto;
+        padding: 1rem 1.25rem;
+        font-size: 0.75rem;
+        color: #94a3b8;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+}
+
+.app-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--app-surface);
+    border-bottom: 1px solid var(--bs-border-color);
+}
+
+.app-content {
+    flex: 1;
+    padding: 1.5rem;
+}
+
+.app-footer {
+    padding: 1rem 1.5rem;
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: $dark;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.sidebar-backdrop {
+    display: none;
+}
+
+@include media-breakpoint-down(lg) {
+    .app-sidebar {
+        position: fixed;
+        left: 0;
+        transform: translateX(-100%);
+
+        &.show {
+            transform: translateX(0);
+        }
+    }
+
+    .sidebar-backdrop.show {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.5);
+        z-index: 1040;
+    }
+
+    .app-content {
+        padding: 1rem;
+    }
+
+    .app-topbar {
+        padding: 0.65rem 1rem;
+    }
+}
+
+// =====================================================================
+// Komponen halaman
+// =====================================================================
+.page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+
+    h1 {
+        font-size: $h4-font-size;
+        margin-bottom: 0.15rem;
+    }
+
+    p {
+        color: var(--bs-secondary-color);
+        margin-bottom: 0;
+    }
+}
+
+.card {
+    background: var(--app-surface);
+    box-shadow: $box-shadow-sm;
+}
+
+.card-header {
+    padding: 1rem 1.25rem;
+    font-weight: 700;
+}
+
+.card-body {
+    padding: 1.25rem;
+}
+
+// Kartu statistik
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .stat-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: $border-radius;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .stat-label {
+        font-size: 0.8rem;
+        color: var(--bs-secondary-color);
+        font-weight: 600;
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+}
+
+// Tombol aksi besar (dashboard staf)
+.action-tile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    border-radius: $border-radius-lg;
+    border: 1px solid var(--bs-border-color);
+    background: var(--app-surface);
+    color: inherit;
+    text-decoration: none;
+    box-shadow: $box-shadow-sm;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    min-height: 88px;
+
+    &:hover {
+        border-color: $primary;
+        box-shadow: $box-shadow;
+        color: inherit;
+    }
+
+    .tile-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: $border-radius;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        flex-shrink: 0;
+    }
+
+    .tile-title {
+        font-weight: 700;
+        font-size: 1.05rem;
+    }
+
+    .tile-desc {
+        font-size: 0.85rem;
+        color: var(--bs-secondary-color);
+    }
+}
+
+// Tabel
+.table {
+    margin-bottom: 0;
+
+    > thead th {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--bs-secondary-color);
+        background: var(--app-muted-surface);
+        white-space: nowrap;
+    }
+
+    > tbody td {
+        vertical-align: middle;
+    }
+}
+
+// Daftar kartu untuk layar HP (pengganti tabel lebar)
+.mobile-list {
+    .mobile-item {
+        padding: 0.85rem 0;
+        border-bottom: 1px solid var(--bs-border-color);
+
+        &:last-child {
+            border-bottom: 0;
+        }
+    }
+
+    .item-meta {
+        font-size: 0.8rem;
+        color: var(--bs-secondary-color);
+    }
+}
+
+// Status kosong
+.empty-state {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--bs-secondary-color);
+
+    .empty-icon {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+        opacity: 0.6;
+    }
+}
+
+// Tombol ikon (aksi tabel) tetap mudah disentuh
+.btn-icon {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Form
+.form-label {
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.form-hint {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+.stock-preview {
+    border-radius: $border-radius;
+    padding: 0.75rem 1rem;
+    background: var(--app-muted-surface);
+    border: 1px solid var(--bs-border-color);
+    font-size: 0.9rem;
+}
+
+@include media-breakpoint-down(md) {
+    .form-control,
+    .form-select,
+    .btn:not(.btn-sm):not(.btn-icon) {
+        min-height: 44px;
+    }
+}
+
+// Halaman login
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: $body-bg;
+
+    .auth-card {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .auth-logo {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        object-fit: contain;
+        background: #fff;
+        border: 1px solid $border-color;
+        padding: 3px;
+    }
+}
+
+[data-bs-theme='dark'] .auth-page {
+    background: #0b1120;
+}
+
+// =====================================================================
+// Penyesuaian library pihak ketiga
+// =====================================================================
+
+// DataTables
+div.dt-container {
+    color: var(--bs-body-color);
+
+    .dt-info,
+    .dt-length label,
+    .dt-search label {
+        color: var(--bs-secondary-color);
+    }
+
+    .dt-search input {
+        margin-left: 0.5rem;
+    }
+
+    .dt-length,
+    .dt-search,
+    .dt-info,
+    .dt-paging {
+        font-size: 0.85rem;
+    }
+
+    .dt-layout-row {
+        margin: 0.5rem 0;
+    }
+}
+
+// Tom Select menyesuaikan tinggi input Bootstrap
+.ts-wrapper.form-select .ts-control,
+.ts-wrapper .ts-control {
+    padding-top: $input-padding-y;
+    padding-bottom: $input-padding-y;
+}
+
+.ts-dropdown .option .option-meta {
+    font-size: 0.8rem;
+    color: var(--bs-secondary-color);
+}
+
+// Utilitas kecil
+.min-w-0 {
+    min-width: 0;
+}
+
+[data-bs-theme='dark'] .avatar:not(.bg-primary) {
+    background: #24314d;
+}
