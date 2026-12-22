@@ -1,58 +1,163 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<p align="center"><img src="public/images/logo.png" width="140" alt="Logo Santai Kawan Kopi"></p>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# Santai Kawan Kopi
 
-## About Laravel
+Aplikasi manajemen stok bahan baku berbasis web untuk kedai kopi Santai Kawan Kopi. Dibangun dengan Laravel 13, Bootstrap 5, dan MySQL.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Dashboard ringkasan stok, grafik 7 hari terakhir, dan daftar bahan baku yang perlu direstok
+- Pencatatan barang masuk dan barang keluar, dengan stok yang diperbarui otomatis
+- Status stok: Aman, Menipis, dan Habis
+- Kelola bahan baku, kategori, dan pengguna
+- Laporan stok per periode dalam format PDF dan Excel
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Peran | Akses |
+|---|---|
+| Owner | Semua fitur |
+| Staf | Dashboard, barang masuk, barang keluar, dan profil |
 
-## Learning Laravel
+## Kebutuhan
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+| Aplikasi | Versi |
+|---|---|
+| [XAMPP](https://www.apachefriends.org/) (PHP dan MySQL/MariaDB) | PHP 8.4.1 ke atas |
+| [Composer](https://getcomposer.org/download/) | 2.x |
+| [Node.js](https://nodejs.org/) | 22.13 ke atas |
+| [Git](https://git-scm.com/downloads) | Versi terbaru |
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Saat memasang Composer, pilih `C:\xampp\php\php.exe` sebagai PHP yang dipakai.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Cek hasil instalasi lewat **Command Prompt (CMD)**:
 
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```bat
+php -v
+composer -V
+node -v
+git --version
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Instalasi (Windows)
 
-## Contributing
+### 1. Ambil project
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bat
+cd C:\xampp\htdocs
+git clone https://github.com/AdityaDarmaKesuma/Santai-Kawan-Kopi.git santai-kawan-kopi
+cd santai-kawan-kopi
+```
 
-## Code of Conduct
+### 2. Pasang dependensi
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bat
+composer install
+npm install
+npm run build
+```
 
-## Security Vulnerabilities
+### 3. Buat database
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+1. Nyalakan **Apache** dan **MySQL** di XAMPP Control Panel.
+2. Buka `http://localhost/phpmyadmin`.
+3. Buat database baru bernama `db_santaikawankopi`.
 
-## License
+### 4. Atur file `.env`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bat
+copy .env.example .env
+notepad .env
+```
+
+Ubah bagian `DB_` menjadi seperti berikut, dan hapus tanda `#` di depannya:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=db_santaikawankopi
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Simpan file tersebut, lalu buat kunci aplikasi:
+
+```bat
+php artisan key:generate
+```
+
+### 5. Isi database
+
+Pilih salah satu cara.
+
+**A. Mulai dari data kosong**
+
+```bat
+php artisan migrate --seed
+```
+
+Perintah ini membuat semua tabel dan dua akun awal:
+
+| Peran | Email | Kata sandi |
+|---|---|---|
+| Owner | `owner@santaikawankopi.com` | `password123` |
+| Staf | `staf@santaikawankopi.com` | `password123` |
+
+> **Penting:** segera ganti kata sandi kedua akun ini setelah login pertama.
+
+Tambahkan kategori terlebih dahulu sebelum menambahkan bahan baku.
+
+**B. Memindahkan data dari laptop lain**
+
+1. Di laptop lama, buka phpMyAdmin, pilih `db_santaikawankopi`, lalu klik **Export**.
+2. Pindahkan file `.sql` ke laptop baru. Jangan unggah file ini ke GitHub karena berisi data akun.
+3. Di laptop baru, pilih database `db_santaikawankopi` yang masih kosong, lalu klik **Import**.
+4. Jangan jalankan `php artisan migrate --seed`. Login memakai akun dari laptop lama.
+
+### 6. Jalankan aplikasi
+
+```bat
+php artisan serve
+```
+
+Buka `http://localhost:8000` dan biarkan jendela CMD tetap terbuka selama aplikasi dipakai.
+
+## Pemakaian Sehari-hari
+
+1. Nyalakan **MySQL** di XAMPP Control Panel.
+2. Buka CMD, lalu jalankan:
+
+```bat
+cd C:\xampp\htdocs\santai-kawan-kopi
+php artisan serve
+```
+
+Setiap laptop memakai database sendiri, sehingga data antar laptop tidak tersambung.
+
+## Mengambil Pembaruan
+
+```bat
+git pull
+composer install
+npm install
+npm run build
+php artisan migrate
+```
+
+## Mengatasi Error
+
+| Error | Solusi |
+|---|---|
+| `php is not recognized` | Tambahkan `C:\xampp\php` ke PATH Windows, lalu buka ulang CMD |
+| `Your PHP version does not satisfy that requirement` | Pasang XAMPP dengan PHP 8.4.1 ke atas |
+| `Vite manifest not found` | Jalankan `npm run build` |
+| `No application encryption key has been specified` | Jalankan `php artisan key:generate` |
+| `Connection refused` | Nyalakan MySQL di XAMPP dan cek `DB_PORT` di `.env` |
+| `npm.ps1 cannot be loaded` | Gunakan CMD, bukan PowerShell |
+
+## Menjalankan Test
+
+```bat
+php artisan test
+```
+
+Test memakai database sementara di memori, sehingga data aplikasi tidak berubah.
